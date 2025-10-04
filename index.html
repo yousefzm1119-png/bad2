@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register for Digital Library Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #b78f3b;
+      --frame: #111;
+      --input-bg: #efefef;
+      --muted: #6b4d3f;
+      --btn: #7b3f3f;
+      --btn-text: #f8e9e9;
+      --accent: #0f5fb6;
+      --radius: 10px;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: "Josefin Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--frame);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .page {
+      max-width: 420px;
+      margin: 28px auto;
+      background: var(--bg);
+      padding: 36px 34px;
+      box-sizing: border-box;
+      min-height: calc(100vh - 56px);
+      color: #111;
+      border-left: 16px solid var(--frame);
+      border-right: 16px solid var(--frame);
+    }
+    h1 {
+      font-size: 34px;
+      margin: 0 0 22px 0;
+      letter-spacing: 0.6px;
+      font-weight: 400;
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    label.field-label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #1a0a00;
+      font-weight: 600;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 6px;
+      border: none;
+      background: var(--input-bg);
+      box-sizing: border-box;
+      font-size: 16px;
+      outline: none;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+    }
+    .note {
+      font-size: 11px;
+      margin-top: 6px;
+      color: #2b1b10;
+      opacity: 0.8;
+    }
+    .password-wrap {
+      position: relative;
+    }
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.8;
+      background: transparent;
+      border-radius: 4px;
+    }
+    .radio-group {
+      margin-bottom: 24px;
+    }
+    .radio-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    .radio-item input[type="radio"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+    .checkbox-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0 24px;
+      font-size: 14px;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+    }
+    .btn {
+      display: block;
+      width: 80%;
+      margin: 10px auto 0;
+      background: var(--btn);
+      color: var(--btn-text);
+      padding: 18px 22px;
+      border-radius: 12px;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.06);
+    }
+    .error {
+      color: #7b1a1a;
+      font-size: 13px;
+      margin-top: 6px;
+      display: none;
+    }
+    .success {
+      color: #093b16;
+      font-size: 14px;
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+    @media (max-width: 460px) {
+      .page { margin: 8px; padding: 22px; max-width: 100%; }
+      h1 { font-size: 30px; }
+      .btn { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" role="main">
+    <h1>Register for Digital<br>Library Services</h1>
+    <form id="regForm" novalidate>
+      <div class="field">
+        <label class="field-label" for="fullname">Full Name</label>
+        <input id="fullname" name="fullname" type="text" placeholder="Enter your full name" required>
+        <div class="error" id="err-name"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="email">Email Address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        <div class="error" id="err-email"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password" placeholder="Create a password" required aria-describedby="pass-note">
+          <button type="button" class="toggle-pass" id="togglePass" aria-label="Show or hide password">
+            <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a2b1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a2b1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a22.77 22.77 0 0 1 3.11-4.2"/><path d="M1 1l22 22"/></svg>
+          </button>
+        </div>
+        <div id="pass-note" class="note">Must be at least 8 characters long.</div>
+        <div class="error" id="err-pass"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="card">Library Card Number (Optional)</label>
+        <input id="card" name="card" type="text" placeholder="If you have one">
+        <div class="note">Optional, for existing members only.</div>
+      </div>
+      <div class="field radio-group">
+        <div class="field-label">Preferred Contact Method:</div>
+        <label class="radio-item"><input type="radio" name="contact" value="email" checked> Email</label>
+        <label class="radio-item"><input type="radio" name="contact" value="sms"> SMS</label>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="terms" name="terms">
+        <label for="terms">I agree to the Terms and Conditions</label>
+      </div>
+      <div class="error" id="err-terms"></div>
+      <button class="btn" type="submit">Create Account</button>
+      <div id="result" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById('regForm');
+    const nameField = document.getElementById('fullname');
+    const emailField = document.getElementById('email');
+    const passField = document.getElementById('password');
+    const cardField = document.getElementById('card');
+    const terms = document.getElementById('terms');
+    const errName = document.getElementById('err-name');
+    const errEmail = document.getElementById('err-email');
+    const errPass = document.getElementById('err-pass');
+    const errTerms = document.getElementById('err-terms');
+    const result = document.getElementById('result');
+    const toggle = document.getElementById('togglePass');
+    const eyeOpen = document.getElementById('eyeOpen');
+    const eyeClosed = document.getElementById('eyeClosed');
+    toggle.addEventListener('click', () => {
+      const isHidden = passField.type === 'password';
+      passField.type = isHidden ? 'text' : 'password';
+      eyeOpen.style.display = isHidden ? 'none' : 'block';
+      eyeClosed.style.display = isHidden ? 'block' : 'none';
+    });
+    function validateName() {
+      if (!nameField.value.trim()) {
+        errName.textContent = 'Full name is required.';
+        errName.style.display = 'block';
+        return false;
+      }
+      errName.style.display = 'none';
+      return true;
+    }
+    function validateEmail() {
+      const v = emailField.value.trim();
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!v) {
+        errEmail.textContent = 'Email is required.';
+        errEmail.style.display = 'block';
+        return false;
+      } else if (!re.test(v)) {
+        errEmail.textContent = 'Enter a valid email address.';
+        errEmail.style.display = 'block';
+        return false;
+      }
+      errEmail.style.display = 'none';
+      return true;
+    }
+    function validatePass() {
+      const v = passField.value;
+      if (!v) {
+        errPass.textContent = 'Password is required.';
+        errPass.style.display = 'block';
+        return false;
+      } else if (v.length < 8) {
+        errPass.textContent = 'Password must be at least 8 characters.';
+        errPass.style.display = 'block';
+        return false;
+      }
+      errPass.style.display = 'none';
+      return true;
+    }
+    function validateTerms() {
+      if (!terms.checked) {
+        errTerms.textContent = 'You must agree to the terms and conditions.';
+        errTerms.style.display = 'block';
+        return false;
+      }
+      errTerms.style.display = 'none';
+      return true;
+    }
+    nameField.addEventListener('input', validateName);
+    emailField.addEventListener('input', validateEmail);
+    passField.addEventListener('input', validatePass);
+    terms.addEventListener('change', validateTerms);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      result.textContent = '';
+      const valid = validateName() & validateEmail() & validatePass() & validateTerms();
+      if (!valid) return;
+      const data = {
+        fullname: nameField.value.trim(),
+        email: emailField.value.trim(),
+        password: passField.value,
+        card: cardField.value.trim(),
+        contact: form.contact.value,
+        termsAccepted: terms.checked
+      };
+      result.textContent = 'Account created successfully! (This is a demo — integrate with your backend.)';
+      result.className = 'success';
+      setTimeout(() => {
+        form.reset();
+        passField.type = 'password';
+        eyeOpen.style.display = 'block';
+        eyeClosed.style.display = 'none';
+      }, 900);
+      console.log('FORM SUBMIT (demo):', data);
+    });
+  </script>
+</body>
+</html>
